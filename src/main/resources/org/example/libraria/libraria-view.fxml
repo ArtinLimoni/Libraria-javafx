@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.LibriController" style="-fx-background-color: #f4f1ea;">
+
+    <Label text="Libraria" maxWidth="Infinity" alignment="CENTER"
+           style="-fx-background-color: #2f4858; -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 15;"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Shto libër">
+            <VBox spacing="10">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Titulli"/>
+                <TextField fx:id="titulliField"/>
+                <Label text="Autori"/>
+                <TextField fx:id="autoriField"/>
+                <Label text="Viti i botimit"/>
+                <TextField fx:id="vitiField"/>
+                <Label text="Çmimi (p.sh. 5.50)"/>
+                <TextField fx:id="cmimiField"/>
+                <Button text="Ruaj" onAction="#handleSave" maxWidth="Infinity"
+                        style="-fx-background-color: #33658a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+        </Tab>
+
+        <Tab text="Librat">
+            <VBox spacing="10">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <HBox spacing="10">
+                    <TextField fx:id="kerkoField" promptText="Titulli ose autori" HBox.hgrow="ALWAYS"/>
+                    <Button text="Kërko" onAction="#handleSearch"/>
+                    <Button text="Shfaq të gjithë" onAction="#handleLoad"/>
+                </HBox>
+                <TextArea fx:id="libratArea" editable="false" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </Tab>
+
+        <Tab text="Fshij">
+            <VBox spacing="10">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Shkruaj ID-në e librit (e gjen te tabi Librat)"/>
+                <TextField fx:id="idField" promptText="ID"/>
+                <Button text="Fshij librin" onAction="#handleDelete" maxWidth="Infinity"
+                        style="-fx-background-color: #b23a48; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
